@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCNA 200-301 Study Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --bg4: #1e2a3d;
+    --border: rgba(99,179,237,0.15);
+    --border2: rgba(99,179,237,0.3);
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --accent3: #93c5fd;
+    --green: #10b981;
+    --green2: #34d399;
+    --amber: #f59e0b;
+    --amber2: #fbbf24;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+    --purple2: #a78bfa;
+    --text: #f1f5f9;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --radius: 12px;
+    --radius2: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0f1f3d 0%, #0a0e1a 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+  }
+
+  .logo span { color: var(--accent2); }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .exam-countdown {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .exam-countdown .days { color: var(--amber2); font-size: 15px; }
+
+  .notif-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    font-size: 16px;
+  }
+
+  .notif-btn:hover { background: var(--bg4); border-color: var(--border2); }
+  .notif-dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; border: 2px solid var(--bg); }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    padding: 1.5rem 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+
+  .sidebar-section { margin-bottom: 2rem; }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: 0 1.5rem 0.5rem;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 1.5rem;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+  }
+
+  .nav-item:hover { color: var(--text); background: rgba(59,130,246,0.05); }
+  .nav-item.active { color: var(--accent2); background: rgba(59,130,246,0.1); border-left-color: var(--accent); }
+  .nav-item .nav-icon { font-size: 16px; opacity: 0.7; }
+  .nav-item.active .nav-icon { opacity: 1; }
+
+  .domain-progress-mini {
+    margin: 0 1.5rem 0.25rem;
+    padding: 8px 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .domain-progress-mini:hover { border-color: var(--border2); }
+  .domain-progress-mini.done { border-color: rgba(16,185,129,0.3); }
+
+  .dpm-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+  .dpm-name { font-weight: 600; color: var(--text); font-size: 11px; }
+  .dpm-pct { font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+  .dpm-bar { height: 3px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
+  .dpm-fill { height: 100%; border-radius: 2px; transition: width 0.4s ease; }
+
+  /* MAIN */
+  main { padding: 2rem; overflow-y: auto; }
+
+  /* PAGE VIEWS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* TODAY CARD */
+  .today-hero {
+    background: linear-gradient(135deg, #0f1f3d 0%, #1a2235 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .today-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .today-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+
+  .today-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .today-sub { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; }
+
+  /* STUDY BLOCKS */
+  .blocks-grid { display: flex; flex-direction: column; gap: 10px; }
+
+  .study-block {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.2s;
+  }
+
+  .study-block:hover { border-color: var(--border2); transform: translateX(2px); }
+  .study-block.completed { border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.05); }
+
+  .block-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 13px;
+  }
+
+  .block-check:hover { border-color: var(--green); }
+  .study-block.completed .block-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .block-info { flex: 1; }
+  .block-time { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 2px; }
+  .block-topic { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .block-desc { font-size: 11px; color: var(--text2); }
+
+  .block-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .block-link {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.04em;
+    transition: opacity 0.15s;
+  }
+  .block-link:hover { opacity: 0.8; }
+  .link-jeremy { background: rgba(139,92,246,0.15); color: var(--purple2); border: 1px solid rgba(139,92,246,0.25); }
+  .link-dion { background: rgba(245,158,11,0.12); color: var(--amber2); border: 1px solid rgba(245,158,11,0.2); }
+  .link-pt { background: rgba(16,185,129,0.12); color: var(--green2); border: 1px solid rgba(16,185,129,0.2); }
+  .link-cisco { background: rgba(59,130,246,0.12); color: var(--accent2); border: 1px solid rgba(59,130,246,0.2); }
+  .link-labs { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+
+  .block-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .tag-new { background: rgba(59,130,246,0.15); color: var(--accent2); }
+  .tag-lab { background: rgba(16,185,129,0.15); color: var(--green2); }
+  .tag-review { background: rgba(245,158,11,0.15); color: var(--amber2); }
+  .tag-exam { background: rgba(239,68,68,0.15); color: #f87171; }
+  .tag-rest { background: rgba(100,116,139,0.15); color: var(--text3); }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+  }
+
+  .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--text3); text-transform: uppercase; margin-bottom: 6px; }
+  .stat-value { font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .stat-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .c-blue { color: var(--accent2); }
+  .c-green { color: var(--green2); }
+  .c-amber { color: var(--amber2); }
+  .c-red { color: #f87171; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* WEEK SCHEDULE */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius2);
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .day-card:hover { border-color: var(--border2); }
+  .day-card.today { border-color: var(--accent); background: rgba(59,130,246,0.08); }
+  .day-card.has-study { border-color: rgba(16,185,129,0.25); }
+  .day-card.done { background: rgba(16,185,129,0.06); }
+  .day-card.off { opacity: 0.4; cursor: default; }
+
+  .day-name { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 4px; }
+  .day-num { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .day-card.today .day-num { color: var(--accent2); }
+  .day-dots { display: flex; justify-content: center; gap: 3px; height: 6px; }
+  .day-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border2); }
+  .day-dot.done { background: var(--green); }
+  .day-dot.pending { background: var(--accent); }
+
+  /* DOMAIN PROGRESS FULL */
+  .domain-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .domain-card:hover { border-color: var(--border2); }
+  .domain-card.unlocked { }
+  .domain-card.locked { opacity: 0.5; pointer-events: none; }
+
+  .domain-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .domain-num {
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .domain-info { flex: 1; }
+  .domain-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .domain-weight { font-size: 11px; color: var(--text2); }
+  .domain-pct { font-size: 22px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+
+  .domain-bar {
+    height: 6px;
+    background: var(--bg4);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .domain-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+
+  .topics-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic-chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .topic-chip:hover { border-color: var(--border2); color: var(--text); }
+  .topic-chip.done { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: var(--green2); }
+  .topic-chip .chip-check { font-size: 10px; }
+
+  /* SCHEDULE PAGE */
+  .phase-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .phase-header {
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .phase-header:hover { background: var(--bg3); }
+
+  .phase-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .phase-title { font-size: 15px; font-weight: 700; flex: 1; }
+  .phase-dates { font-size: 11px; color: var(--text3); }
+  .phase-chevron { font-size: 14px; color: var(--text3); transition: transform 0.2s; }
+  .phase-card.open .phase-chevron { transform: rotate(180deg); }
+
+  .phase-body { display: none; padding: 0 1.5rem 1.25rem; }
+  .phase-card.open .phase-body { display: block; }
+
+  .week-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    align-items: start;
+  }
+
+  .week-row:last-child { border-bottom: none; }
+  .week-num { font-weight: 700; color: var(--text3); font-family: 'JetBrains Mono', monospace; padding-top: 2px; }
+  .week-content { }
+  .week-topic { font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .week-detail { color: var(--text2); line-height: 1.5; }
+
+  /* RESOURCES PAGE */
+  .resource-group { margin-bottom: 2rem; }
+  .resource-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+  .resource-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+  }
+
+  .resource-card:hover { border-color: var(--border2); transform: translateY(-2px); background: var(--bg3); }
+
+  .rc-icon { font-size: 24px; margin-bottom: 8px; }
+  .rc-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .rc-desc { font-size: 11px; color: var(--text2); line-height: 1.5; }
+  .rc-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 8px; display: inline-block; }
+
+  /* NOTIFICATION PANEL */
+  .notif-panel {
+    position: fixed;
+    top: 70px;
+    right: 1rem;
+    width: 320px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+
+  .notif-panel.open { display: block; }
+  .notif-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+  .notif-title { font-size: 13px; font-weight: 700; }
+  .notif-close { cursor: pointer; color: var(--text3); font-size: 16px; }
+
+  .notif-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg3);
+    border-radius: var(--radius2);
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .notif-dot2 { width: 8px; height: 8px; border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+  .ni-text { color: var(--text2); line-height: 1.5; }
+  .ni-text strong { color: var(--text); font-weight: 600; }
+
+  .notif-enable {
+    width: 100%;
+    padding: 9px;
+    background: var(--accent);
+    border: none;
+    border-radius: var(--radius2);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.15s;
+    letter-spacing: 0.05em;
+  }
+
+  .notif-enable:hover { opacity: 0.85; }
+
+  /* PROGRESS RING */
+  .progress-ring-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .ring-svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--bg4); }
+  .ring-fill { fill: none; stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 0.6s ease; }
+  .ring-label { text-anchor: middle; dominant-baseline: central; fill: var(--text); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--bg3);
+    border: 1px solid var(--green);
+    border-radius: var(--radius2);
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green2);
+    z-index: 300;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .toast.show { display: flex; animation: slideIn 0.3s ease; }
+
+  @keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .resource-cards { grid-template-columns: 1fr; }
+  }
+
+  .hidden { display: none; }
+
+  /* Exam target banner */
+  .exam-banner {
+    background: linear-gradient(90deg, rgba(245,158,11,0.1) 0%, rgba(239,68,68,0.1) 100%);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: var(--radius2);
+    padding: 10px 16px;
+    font-size: 12px;
+    color: var(--amber2);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- NOTIFICATION PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header">
+    <span class="notif-title">Study Reminders</span>
+    <span class="notif-close" onclick="toggleNotif()">✕</span>
+  </div>
+  <div class="notif-item">
+    <div class="notif-dot2" style="background: var(--accent)"></div>
+    <div class="ni-text"><strong>Today:</strong> <span id="todayNotif">Loading...</span></div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-dot2" style="background: var(--amber)"></div>
+    <div class="ni-text"><strong>Tip:</strong> Study sessions on your free days = consistent 14–16 hrs/week. Don't skip Wednesdays — it's your biggest block!</div>
+  </div>
+  <div class="notif-item">
+    <div class="notif-dot2" style="background: var(--green)"></div>
+    <div class="ni-text"><strong>Exam target:</strong> August 18, 2026. Book at Pearson VUE once you hit 80%+ on practice tests consistently.</div>
+  </div>
+  <button class="notif-enable" onclick="enableNotifications()">🔔 Enable Browser Notifications</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">CC</div>
+    CCNA <span>200-301</span>&nbsp;Tracker
+  </div>
+  <div class="header-right">
+    <div class="exam-countdown">
+      Exam target: Aug 18 &nbsp;·&nbsp; <span class="days" id="daysLeft">—</span> days left
+    </div>
+    <div class="notif-btn" onclick="toggleNotif()">
+      🔔
+      <div class="notif-dot"></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Navigation</div>
+      <div class="nav-item active" onclick="nav('today')">
+        <span class="nav-icon">📅</span> Today's Session
+      </div>
+      <div class="nav-item" onclick="nav('progress')">
+        <span class="nav-icon">📊</span> My Progress
+      </div>
+      <div class="nav-item" onclick="nav('schedule')">
+        <span class="nav-icon">🗓</span> Full Schedule
+      </div>
+      <div class="nav-item" onclick="nav('resources')">
+        <span class="nav-icon">🔗</span> Resources
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Domains</div>
+      <div id="sidebarDomains"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">Overall</div>
+      <div style="padding: 0 1.5rem;">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:6px;">Total progress</div>
+        <div id="overallBarWrap">
+          <div class="dpm-bar" style="height:6px;">
+            <div class="dpm-fill" id="overallBar" style="width:0%;background:var(--accent);"></div>
+          </div>
+          <div style="font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;margin-top:5px;color:var(--accent2);" id="overallPct">0%</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- TODAY PAGE -->
+    <div class="page active" id="page-today">
+      <div class="today-hero">
+        <div class="today-date" id="todayDateLabel"></div>
+        <div class="today-title" id="todayTitle">Loading today's plan...</div>
+        <div class="today-sub" id="todaySub"></div>
+      </div>
+
+      <div class="exam-banner">
+        🎯 &nbsp;Goal: Pass CCNA 200-301 by August 18, 2026 &nbsp;·&nbsp; Book at Pearson VUE · $330 CAD · 120 min
+      </div>
+
+      <div class="section-title">Today's Blocks</div>
+      <div class="blocks-grid" id="todayBlocks"></div>
+
+      <div style="margin-top:1.5rem;">
+        <div class="section-title">This Week</div>
+        <div class="week-grid" id="weekRow"></div>
+      </div>
+    </div>
+
+    <!-- PROGRESS PAGE -->
+    <div class="page" id="page-progress">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Sessions Done</div>
+          <div class="stat-value c-blue" id="statSessions">0</div>
+          <div class="stat-sub">of all planned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Topics Learned</div>
+          <div class="stat-value c-green" id="statTopics">0</div>
+          <div class="stat-sub">of 42 total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Streak</div>
+          <div class="stat-value c-amber" id="statStreak">0</div>
+          <div class="stat-sub">study days</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Readiness</div>
+          <div class="stat-value c-red" id="statReadiness">0%</div>
+          <div class="stat-sub">exam prep score</div>
+        </div>
+      </div>
+
+      <div class="section-title">Domain Mastery</div>
+      <div id="domainCards"></div>
+    </div>
+
+    <!-- SCHEDULE PAGE -->
+    <div class="page" id="page-schedule">
+      <div class="exam-banner">
+        🗓 &nbsp;16-Week Plan: May 13 → Aug 18, 2026 &nbsp;·&nbsp; ~14–16 hrs/week on Tue, Wed, Sat, Sun
+      </div>
+
+      <div class="section-title">Your Study Days</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem;">
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:12px;font-size:12px;">
+          <div style="font-weight:700;color:var(--accent2);margin-bottom:4px;">Tuesday</div>
+          <div style="color:var(--text2);">9:00–11:00 AM</div>
+          <div style="color:var(--text2);">After 6:00 PM</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px;">~3 hrs</div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:12px;font-size:12px;">
+          <div style="font-weight:700;color:var(--green2);margin-bottom:4px;">Wednesday</div>
+          <div style="color:var(--text2);">9:00 AM–2:00 PM</div>
+          <div style="color:var(--text2);">After 4:00 PM</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px;">~6 hrs (biggest day)</div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:12px;font-size:12px;">
+          <div style="font-weight:700;color:var(--amber2);margin-bottom:4px;">Saturday</div>
+          <div style="color:var(--text2);">After 4:00 PM</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px;">~2–3 hrs (labs only)</div>
+        </div>
+        <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius2);padding:12px;font-size:12px;">
+          <div style="font-weight:700;color:var(--purple2);margin-bottom:4px;">Sunday</div>
+          <div style="color:var(--text2);">After 2:00 PM</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:4px;">~3 hrs (review + quiz)</div>
+        </div>
+      </div>
+
+      <div class="section-title">Phase Breakdown</div>
+      <div id="phaseList"></div>
+    </div>
+
+    <!-- RESOURCES PAGE -->
+    <div class="page" id="page-resources">
+      <div class="resource-group">
+        <div class="section-title">Primary Video Courses</div>
+        <div class="resource-cards">
+          <a href="https://www.youtube.com/@JeremysITLab" target="_blank" class="resource-card">
+            <div class="rc-icon">🎬</div>
+            <div class="rc-name">Jeremy's IT Lab — CCNA (Free)</div>
+            <div class="rc-desc">Full free CCNA course on YouTube. Best paced coverage of all 6 domains including security and automation. Your primary video resource.</div>
+            <div class="rc-tag" style="color:var(--green2);">FREE · YOUTUBE</div>
+          </a>
+          <a href="https://links.jakehulberg.dev/jd-netplus-course" target="_blank" class="resource-card">
+            <div class="rc-icon">🎓</div>
+            <div class="rc-name">Jason Dion — Network+ / CCNA</div>
+            <div class="rc-desc">Structured Udemy courses by Jason Dion. Excellent for structured, exam-focused learning. Use for Security Fundamentals deep-dives.</div>
+            <div class="rc-tag" style="color:var(--amber2);">UDEMY · PAID</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="resource-group">
+        <div class="section-title">Practice & Labs</div>
+        <div class="resource-cards">
+          <a href="https://links.jakehulberg.dev/jd-netplus-practice" target="_blank" class="resource-card">
+            <div class="rc-icon">📝</div>
+            <div class="rc-name">Jason Dion — Practice Tests</div>
+            <div class="rc-desc">Full timed practice exams. Start using in Month 2. Target 80%+ consistently before booking the real exam.</div>
+            <div class="rc-tag" style="color:var(--amber2);">PAID · EXAM PREP</div>
+          </a>
+          <a href="https://www.netacad.com/courses/packet-tracer" target="_blank" class="resource-card">
+            <div class="rc-icon">🖧</div>
+            <div class="rc-name">Cisco Packet Tracer</div>
+            <div class="rc-desc">Free network simulation tool from Cisco NetAcad. Essential for practising ACLs, AAA, port security, routing configs. Use every week.</div>
+            <div class="rc-tag" style="color:var(--green2);">FREE · LABS</div>
+          </a>
+          <a href="https://jakestechlabs.com" target="_blank" class="resource-card">
+            <div class="rc-icon">🧪</div>
+            <div class="rc-name">Jake's Tech Labs</div>
+            <div class="rc-desc">Free hands-on lab platform. Covers Active Directory, Azure, PowerShell, and IT fundamentals. Sign up with email.</div>
+            <div class="rc-tag" style="color:var(--green2);">FREE · HANDS-ON</div>
+          </a>
+          <a href="https://links.jakehulberg.dev/az104-labs" target="_blank" class="resource-card">
+            <div class="rc-icon">☁️</div>
+            <div class="rc-name">Microsoft AZ-104 Labs (GitHub)</div>
+            <div class="rc-desc">Official Microsoft learning labs. Lab 01 covers Entra ID identities. Useful for Automation domain cloud context.</div>
+            <div class="rc-tag" style="color:var(--accent2);">FREE · MICROSOFT</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="resource-group">
+        <div class="section-title">Books</div>
+        <div class="resource-cards">
+          <a href="https://amzn.to/44ylMky" target="_blank" class="resource-card">
+            <div class="rc-icon">📚</div>
+            <div class="rc-name">Network+ All-in-One (Mike Meyers)</div>
+            <div class="rc-desc">Strong foundational reference for networking concepts. Complements your NET1002/1006 background well.</div>
+            <div class="rc-tag" style="color:var(--text3);">AMAZON · BOOK</div>
+          </a>
+          <a href="https://amzn.to/4ko9GAq" target="_blank" class="resource-card">
+            <div class="rc-icon">🔐</div>
+            <div class="rc-name">Security+ SY0-701 (Gibson)</div>
+            <div class="rc-desc">Deeper security context beyond CCNA scope. Optional but useful for Domain 5 Security Fundamentals deep dive.</div>
+            <div class="rc-tag" style="color:var(--text3);">AMAZON · OPTIONAL</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="resource-group">
+        <div class="section-title">Exam Registration</div>
+        <div class="resource-cards">
+          <a href="https://home.pearsonvue.com/cisco" target="_blank" class="resource-card">
+            <div class="rc-icon">🎯</div>
+            <div class="rc-name">Pearson VUE — Book CCNA Exam</div>
+            <div class="rc-desc">Register your CCNA 200-301 exam here. ~$330 CAD. Book when practice tests consistently hit 80%+. Target: mid-August.</div>
+            <div class="rc-tag" style="color:#f87171);">$330 CAD · BOOK WEEK 13</div>
+          </a>
+          <a href="https://www.cisco.com/c/en/us/training-events/training-certifications/exams/current-list/ccna-200-301.html" target="_blank" class="resource-card">
+            <div class="rc-icon">📋</div>
+            <div class="rc-name">Cisco Official Exam Topics</div>
+            <div class="rc-desc">The official CCNA 200-301 v1.1 exam blueprint. Cross-reference weekly to ensure nothing slips through.</div>
+            <div class="rc-tag" style="color:var(--accent2);">FREE · OFFICIAL</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ <span id="toastMsg"></span></div>
+
+<script>
+// =========================================
+// DATA
+// =========================================
+const START_DATE = new Date('2026-05-13');
+const EXAM_DATE = new Date('2026-08-18');
+
+const DOMAINS = [
+  {
+    id: 1, name: 'Network Fundamentals', weight: '20%', color: '#3b82f6',
+    status: 'covered', // covered in NET1002/1006
+    topics: ['OSI / TCP-IP Models','Network Topologies','Switches & Routers','IP Addressing','Subnetting','IPv6 Basics','Cabling Types','Cloud Concepts']
+  },
+  {
+    id: 2, name: 'Network Access', weight: '20%', color: '#8b5cf6',
+    status: 'covered',
+    topics: ['VLANs','Trunking (802.1Q)','STP / RSTP','EtherChannel','802.11 Wireless','WLAN Config','Wireless Security Intro','Switch Port Config']
+  },
+  {
+    id: 3, name: 'IP Connectivity', weight: '25%', color: '#10b981',
+    status: 'covered',
+    topics: ['Static Routing','OSPF Single Area','OSPF Multi-Area','IPv6 Routing','First-Hop Redundancy (HSRP)','Route Summarization','Routing Table','Inter-VLAN Routing']
+  },
+  {
+    id: 4, name: 'IP Services', weight: '10%', color: '#f59e0b',
+    status: 'covered',
+    topics: ['NAT / PAT','DHCP','DNS','NTP','SNMP','Syslog','QoS Basics','TFTP / FTP']
+  },
+  {
+    id: 5, name: 'Security Fundamentals', weight: '15%', color: '#ef4444',
+    status: 'active',
+    topics: ['ACLs Standard','ACLs Extended','Device Hardening (SSH)','Port Security','DHCP Snooping','Dynamic ARP Inspection','AAA / RADIUS / TACACS+','VPN Concepts','WPA2 / WPA3','802.1X']
+  },
+  {
+    id: 6, name: 'Automation & Programmability', weight: '10%', color: '#ec4899',
+    status: 'upcoming',
+    topics: ['SDN Concepts','Control vs Data Plane','Cisco DNA Center','REST APIs','JSON / HTTP Verbs','Ansible / Puppet Basics','Python NetConf Intro','AI/ML in Networking']
+  }
+];
+
+const PHASES = [
+  {
+    id: 1, title: 'Phase 1 — Security Deep Dive', dates: 'May 13 – Jun 15',
+    color: '#ef4444', badge: 'DOMAIN 5',
+    weeks: [
+      { num: 'Wk 1', topic: 'ACLs (Standard & Extended)', detail: 'Tue: Standard ACLs theory + named ACLs · Wed AM: Extended ACLs, wildcard masks · Wed PM: Packet Tracer ACL labs · Sat: ACL troubleshooting lab · Sun: Review + mini-quiz' },
+      { num: 'Wk 2', topic: 'Device Hardening & AAA', detail: 'Tue: SSH config, banners, password encryption · Wed AM: AAA deep dive, RADIUS vs TACACS+ · Wed PM: AAA Packet Tracer lab · Sat: Security hardening lab · Sun: Review ACL + AAA' },
+      { num: 'Wk 3', topic: 'Switch Security', detail: 'Tue: Port security config + sticky MAC · Wed AM: DHCP Snooping, Dynamic ARP Inspection · Wed PM: Switch security labs · Sat: Switch hardening scenarios · Sun: Full Domain 5 review pt.1' },
+      { num: 'Wk 4', topic: 'VPNs & Wireless Security', detail: 'Tue: VPN concepts (site-to-site, IPsec, GRE) · Wed AM: WPA2/WPA3, 802.1X auth · Wed PM: WLAN security config · Sat: VPN + wireless labs · Sun: Full Domain 5 review pt.2 + practice Q' },
+      { num: 'Wk 5', topic: 'Domain 5 Mastery', detail: 'Tue: Timed Domain 5 practice questions · Wed: Mixed scenario labs (all security topics) · Sat: Weak spots from Tuesday · Sun: Full practice test attempt #1' },
+    ]
+  },
+  {
+    id: 2, title: 'Phase 2 — Automation & Review', dates: 'Jun 16 – Jul 20',
+    color: '#ec4899', badge: 'DOMAIN 6 + REVIEW',
+    weeks: [
+      { num: 'Wk 6', topic: 'SDN & Network Automation Concepts', detail: 'Tue: SDN architecture, control/data plane separation · Wed AM: Cisco DNA Center overview, intent-based networking · Wed PM: Conceptual review + diagrams · Sat: Automation concept review · Sun: Quiz' },
+      { num: 'Wk 7', topic: 'APIs & Data Formats', detail: 'Tue: REST API concepts, HTTP verbs (GET/POST/PUT/DELETE) · Wed AM: JSON structure, YANG data models · Wed PM: Postman API hands-on · Sat: API lab practice · Sun: Review' },
+      { num: 'Wk 8', topic: 'Config Management & AI/ML', detail: 'Tue: Ansible basics (playbooks, inventory) · Wed AM: Puppet/Chef overview, IaC concepts · Wed PM: Generative AI & ML in networking (v1.1 topics) · Sat: Automation review · Sun: Domain 6 mini-test' },
+      { num: 'Wk 9', topic: 'Domains 1–2 Full Review', detail: 'Tue: Network fundamentals + IP addressing refresh · Wed AM: VLANs, STP, EtherChannel refresh · Wed PM: Topology labs in Packet Tracer · Sat: Network Access scenario labs · Sun: D1+D2 practice questions' },
+      { num: 'Wk 10', topic: 'Domains 3–4 Full Review', detail: 'Tue: OSPF review, static routing · Wed AM: NAT/PAT, DHCP/DNS/NTP refresh · Wed PM: IP services config labs · Sat: IP Connectivity full lab scenario · Sun: D3+D4 practice questions' },
+    ]
+  },
+  {
+    id: 3, title: 'Phase 3 — Full Exam Prep', dates: 'Jul 21 – Aug 17',
+    color: '#f59e0b', badge: 'ALL DOMAINS',
+    weeks: [
+      { num: 'Wk 11', topic: 'Full Practice Test #1', detail: 'Tue: Timed full 100-Q test (Jason Dion) · Wed: Deep review of every wrong answer with notes · Sat: Targeted weak-spot labs · Sun: Re-test weak spots only' },
+      { num: 'Wk 12', topic: 'Full Practice Test #2', detail: 'Tue: Timed full test #2 · Wed: Full review + cross-domain scenario building · Sat: Complex multi-topic labs · Sun: Review + target 75%+ on re-test' },
+      { num: 'Wk 13', topic: 'Book Exam + Simulation Focus', detail: 'Book your Pearson VUE exam this week if scoring 75%+ · Tue/Wed: Network simulation (drag-drop) practice · Sat: Full simulation scenarios · Sun: Light review, mental prep' },
+      { num: 'Wk 14', topic: 'Full Practice Test #3', detail: 'Target 80%+ this week · Tue: Timed full test #3 · Wed: Final weak spot elimination · Sat: Lab confidence building · Sun: Light review only' },
+      { num: 'Wk 15', topic: 'Final Polish', detail: 'Tue: Flashcards + port numbers / protocol review · Wed: One more simulation run, command cheat sheet review · Sat: Rest or very light review · Sun: Light review, early sleep' },
+      { num: 'Wk 16', topic: '🎯 EXAM WEEK — Aug 18', detail: 'Mon: Final light review — no new topics · Tue: Relax, walk, sleep well · Wed Aug 18: YOU TAKE THE EXAM. You have put in the work. Trust it.' },
+    ]
+  }
+];
+
+// =========================================
+// STATE
+// =========================================
+const STORAGE_KEY = 'ccna_tracker_v2';
+
+// Safe storage: falls back to in-memory if localStorage is blocked
+const _memStore = {};
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch(e) { return _memStore[k] || null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch(e) { _memStore[k] = v; } }
+};
+
+let state = load();
+
+function load() {
+  try {
+    const raw = store.get(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return {
+    completedSessions: {},
+    completedTopics: {},
+    lastVisit: null
+  };
+}
+
+function save() {
+  try { store.set(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// =========================================
+// HELPERS
+// =========================================
+function fmtDate(d) {
+  return d.toISOString().split('T')[0];
+}
+
+function getToday() { return new Date(); }
+
+function dayOfWeek(d) { return d.getDay(); } // 0=Sun
+
+function daysUntilExam() {
+  const now = getToday();
+  const diff = EXAM_DATE - now;
+  return Math.max(0, Math.ceil(diff / 86400000));
+}
+
+function weekNum(d) {
+  const diff = d - START_DATE;
+  return Math.floor(diff / (7 * 86400000)) + 1;
+}
+
+// =========================================
+// TODAY'S SCHEDULE LOGIC
+// =========================================
+const STUDY_SCHEDULE = {
+  // day: [ {time, topic, desc, type, links} ]
+  2: [ // Tuesday
+    { time: '9:00 – 11:00 AM', type: 'new', blockKey: 'tue_am' },
+    { time: 'After 6:00 PM', type: 'review', blockKey: 'tue_pm' }
+  ],
+  3: [ // Wednesday
+    { time: '9:00 AM – 12:00 PM', type: 'new', blockKey: 'wed_am' },
+    { time: '12:00 – 2:00 PM', type: 'lab', blockKey: 'wed_mid' },
+    { time: 'After 4:00 PM', type: 'lab', blockKey: 'wed_pm' }
+  ],
+  6: [ // Saturday
+    { time: 'After 4:00 PM', type: 'lab', blockKey: 'sat_pm' }
+  ],
+  0: [ // Sunday
+    { time: 'After 2:00 PM', type: 'review', blockKey: 'sun_pm' }
+  ]
+};
+
+function getWeekTopics(wk) {
+  if (wk <= 0) return { main: 'Pre-Study', sub: 'Starting soon!', domain: 5 };
+  if (wk === 1) return { main: 'ACLs — Standard & Extended', sub: 'Domain 5: Security Fundamentals', domain: 5 };
+  if (wk === 2) return { main: 'Device Hardening & AAA', sub: 'Domain 5: Security Fundamentals', domain: 5 };
+  if (wk === 3) return { main: 'Switch Security', sub: 'Domain 5: Security Fundamentals', domain: 5 };
+  if (wk === 4) return { main: 'VPNs & Wireless Security', sub: 'Domain 5: Security Fundamentals', domain: 5 };
+  if (wk === 5) return { main: 'Domain 5 Mastery + Practice Test', sub: 'Security Fundamentals review', domain: 5 };
+  if (wk === 6) return { main: 'SDN & Network Automation', sub: 'Domain 6: Automation & Programmability', domain: 6 };
+  if (wk === 7) return { main: 'REST APIs & Data Formats', sub: 'Domain 6: Automation & Programmability', domain: 6 };
+  if (wk === 8) return { main: 'Config Management & AI/ML', sub: 'Domain 6: Automation & Programmability', domain: 6 };
+  if (wk === 9) return { main: 'Domains 1–2 Full Review', sub: 'Network Fundamentals + Network Access', domain: 1 };
+  if (wk === 10) return { main: 'Domains 3–4 Full Review', sub: 'IP Connectivity + IP Services', domain: 3 };
+  if (wk === 11) return { main: 'Full Practice Test #1 + Review', sub: 'All Domains — exam simulation', domain: 0 };
+  if (wk === 12) return { main: 'Full Practice Test #2 + Scenarios', sub: 'All Domains — weak spot targeting', domain: 0 };
+  if (wk === 13) return { main: '📅 Book Exam + Simulation Practice', sub: 'Pearson VUE registration + sim drill', domain: 0 };
+  if (wk === 14) return { main: 'Full Practice Test #3', sub: 'Target 80%+ — all domains', domain: 0 };
+  if (wk === 15) return { main: 'Final Polish', sub: 'Commands + ports + protocol review', domain: 0 };
+  if (wk >= 16) return { main: '🎯 EXAM WEEK', sub: "Aug 18 — You've got this!", domain: 0 };
+  return { main: 'Study Session', sub: '', domain: 5 };
+}
+
+function getBlockContent(dow, blockKey, wk, wkTopics) {
+  const isLab = blockKey.includes('wed_mid') || blockKey.includes('wed_pm') || blockKey.includes('sat');
+  const isReview = blockKey.includes('tue_pm') || blockKey.includes('sun');
+  const isAM = blockKey.includes('am') || blockKey.includes('wed_am');
+
+  let topic = wkTopics.main;
+  let desc = '';
+  let links = [];
+
+  if (isAM && !isLab) {
+    desc = `New material: ${wkTopics.main}`;
+    links = [
+      { href: 'https://www.youtube.com/@JeremysITLab', label: "Jeremy's IT Lab", cls: 'link-jeremy' },
+      { href: 'https://links.jakehulberg.dev/jd-netplus-course', label: 'Jason Dion Course', cls: 'link-dion' }
+    ];
+  } else if (isLab) {
+    desc = `Hands-on: Packet Tracer lab on ${wkTopics.main}`;
+    links = [
+      { href: 'https://www.netacad.com/courses/packet-tracer', label: 'Cisco Packet Tracer', cls: 'link-cisco' },
+      { href: 'https://jakestechlabs.com', label: "Jake's Tech Labs", cls: 'link-labs' }
+    ];
+  } else if (isReview) {
+    desc = blockKey.includes('sun') ? `Weekly review + mini-quiz on ${wkTopics.main}` : `Evening review: reinforce ${wkTopics.main}`;
+    links = [
+      { href: 'https://links.jakehulberg.dev/jd-netplus-practice', label: 'Practice Questions', cls: 'link-dion' },
+      { href: 'https://www.youtube.com/@JeremysITLab', label: "Jeremy's Notes", cls: 'link-jeremy' }
+    ];
+  }
+
+  return { topic, desc, links };
+}
+
+// =========================================
+// RENDER TODAY
+// =========================================
+function renderToday() {
+  const now = getToday();
+  const dow = dayOfWeek(now);
+  const wk = weekNum(now);
+  const wkTopics = getWeekTopics(wk);
+  const dateKey = fmtDate(now);
+
+  // Date label
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('todayDateLabel').textContent = `Week ${wk} of 16  ·  ${now.toLocaleDateString('en-CA', opts)}`;
+
+  const slots = STUDY_SCHEDULE[dow];
+
+  if (!slots) {
+    document.getElementById('todayTitle').textContent = 'Rest Day — No Study Today';
+    document.getElementById('todaySub').textContent = 'Mon / Thu / Fri are your work days. Rest, recover, come back stronger tomorrow.';
+    document.getElementById('todayBlocks').innerHTML = `
+      <div class="study-block">
+        <div style="font-size:28px;padding:0 4px;">😴</div>
+        <div class="block-info">
+          <div class="block-topic">Work Day</div>
+          <div class="block-desc">You work Monday, Thursday, and Friday. Your next study day is ${getNextStudyDay(now)}.</div>
+        </div>
+        <div class="block-tag tag-rest">REST</div>
+      </div>`;
+  } else {
+    document.getElementById('todayTitle').textContent = `Today: ${wkTopics.main}`;
+    document.getElementById('todaySub').textContent = wkTopics.sub + `  ·  ${slots.length} block${slots.length > 1 ? 's' : ''} planned`;
+
+    const blocksEl = document.getElementById('todayBlocks');
+    blocksEl.innerHTML = '';
+
+    slots.forEach((slot, i) => {
+      const sessionKey = `${dateKey}_${i}`;
+      const done = !!state.completedSessions[sessionKey];
+      const content = getBlockContent(dow, slot.blockKey, wk, wkTopics);
+      const tagMap = { new: 'tag-new', lab: 'tag-lab', review: 'tag-review', exam: 'tag-exam' };
+
+      const linksHTML = content.links.map(l =>
+        `<a href="${l.href}" target="_blank" class="block-link ${l.cls}">↗ ${l.label}</a>`
+      ).join('');
+
+      const el = document.createElement('div');
+      el.className = `study-block${done ? ' completed' : ''}`;
+      el.innerHTML = `
+        <div class="block-check" onclick="toggleSession('${sessionKey}', this)">${done ? '✓' : ''}</div>
+        <div class="block-info">
+          <div class="block-time">${slot.time}</div>
+          <div class="block-topic">${content.topic}</div>
+          <div class="block-desc">${content.desc}</div>
+          <div class="block-links">${linksHTML}</div>
+        </div>
+        <div class="block-tag ${tagMap[slot.type] || 'tag-new'}">${slot.type.toUpperCase()}</div>`;
+      blocksEl.appendChild(el);
+    });
+  }
+
+  renderWeekRow(now, wk);
+  document.getElementById('todayNotif').textContent = slots ? `Study day! ${slots.length} block(s) planned. Topic: ${wkTopics.main}` : 'Rest day — no study scheduled.';
+}
+
+function getNextStudyDay(from) {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const studyDays = [0, 2, 3, 6]; // Sun Tue Wed Sat
+  let d = new Date(from);
+  for (let i = 1; i <= 7; i++) {
+    d.setDate(d.getDate() + 1);
+    if (studyDays.includes(d.getDay())) return days[d.getDay()];
+  }
+  return 'Tuesday';
+}
+
+function toggleSession(key, el) {
+  state.completedSessions[key] = !state.completedSessions[key];
+  save();
+  const block = el.closest('.study-block');
+  block.classList.toggle('completed', state.completedSessions[key]);
+  el.textContent = state.completedSessions[key] ? '✓' : '';
+  updateStats();
+  showToast(state.completedSessions[key] ? 'Session marked complete! 🎯' : 'Session unmarked');
+}
+
+// =========================================
+// RENDER WEEK ROW
+// =========================================
+function renderWeekRow(now, wk) {
+  const days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  const studyDays = new Set([0, 2, 3, 6]);
+  const container = document.getElementById('weekRow');
+  container.innerHTML = '';
+
+  // get start of this week (Monday)
+  const startOfWeek = new Date(now);
+  startOfWeek.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + i);
+    const dow = d.getDay();
+    const isToday = fmtDate(d) === fmtDate(now);
+    const isStudy = studyDays.has(dow);
+    const dateKey = fmtDate(d);
+
+    // count sessions for this day
+    const slots = STUDY_SCHEDULE[dow];
+    let doneCount = 0, totalCount = slots ? slots.length : 0;
+    if (slots) {
+      slots.forEach((_, j) => {
+        if (state.completedSessions[`${dateKey}_${j}`]) doneCount++;
+      });
+    }
+
+    const isPast = d < now && !isToday;
+
+    const el = document.createElement('div');
+    el.className = `day-card${isToday ? ' today' : ''}${isStudy ? ' has-study' : ' off'}${isPast && doneCount === totalCount && totalCount > 0 ? ' done' : ''}`;
+
+    let dotsHTML = '';
+    if (slots) {
+      dotsHTML = slots.map((_, j) => {
+        const k = `${dateKey}_${j}`;
+        return `<div class="day-dot${state.completedSessions[k] ? ' done' : ' pending'}"></div>`;
+      }).join('');
+    }
+
+    el.innerHTML = `
+      <div class="day-name">${days[(d.getDay() + 6) % 7 === 0 ? 0 : d.getDay()]}</div>
+      <div class="day-num">${d.getDate()}</div>
+      <div class="day-dots">${dotsHTML}</div>`;
+
+    container.appendChild(el);
+  }
+}
+
+// =========================================
+// RENDER PROGRESS
+// =========================================
+function renderProgress() {
+  const container = document.getElementById('domainCards');
+  container.innerHTML = '';
+
+  DOMAINS.forEach(domain => {
+    const total = domain.topics.length;
+    let done = 0;
+    domain.topics.forEach((_, ti) => {
+      if (state.completedTopics[`${domain.id}_${ti}`] || domain.status === 'covered') done++;
+    });
+    if (domain.status === 'covered') done = total;
+    const pct = Math.round(done / total * 100);
+
+    const card = document.createElement('div');
+    card.className = `domain-card ${domain.status !== 'upcoming' ? 'unlocked' : 'locked'}`;
+    card.innerHTML = `
+      <div class="domain-header">
+        <div class="domain-num" style="background:${domain.color}22;color:${domain.color};">D${domain.id}</div>
+        <div class="domain-info">
+          <div class="domain-name">${domain.name}</div>
+          <div class="domain-weight">Exam weight: ${domain.weight}</div>
+        </div>
+        <div class="domain-pct" style="color:${domain.color};">${pct}%</div>
+      </div>
+      <div class="domain-bar">
+        <div class="domain-bar-fill" style="width:${pct}%;background:${domain.color};"></div>
+      </div>
+      <div class="topics-grid">${domain.topics.map((t, ti) => {
+        const chipDone = domain.status === 'covered' || !!state.completedTopics[`${domain.id}_${ti}`];
+        return `<div class="topic-chip${chipDone ? ' done' : ''}" onclick="toggleTopic(${domain.id},${ti},this)">
+          <span class="chip-check">${chipDone ? '✓' : '○'}</span> ${t}
+        </div>`;
+      }).join('')}</div>`;
+
+    container.appendChild(card);
+  });
+}
+
+function toggleTopic(domainId, topicIdx, el) {
+  const domain = DOMAINS.find(d => d.id === domainId);
+  if (domain.status === 'covered') return;
+  const key = `${domainId}_${topicIdx}`;
+  state.completedTopics[key] = !state.completedTopics[key];
+  save();
+  el.classList.toggle('done', state.completedTopics[key]);
+  el.querySelector('.chip-check').textContent = state.completedTopics[key] ? '✓' : '○';
+  updateStats();
+  renderSidebar();
+  showToast(state.completedTopics[key] ? `"${domain.topics[topicIdx]}" marked learned!` : 'Topic unmarked');
+}
+
+// =========================================
+// RENDER SIDEBAR
+// =========================================
+function renderSidebar() {
+  const container = document.getElementById('sidebarDomains');
+  container.innerHTML = '';
+
+  let totalTopics = 0, doneTopics = 0;
+
+  DOMAINS.forEach(domain => {
+    const total = domain.topics.length;
+    let done = 0;
+    domain.topics.forEach((_, ti) => {
+      if (state.completedTopics[`${domain.id}_${ti}`] || domain.status === 'covered') done++;
+    });
+    if (domain.status === 'covered') done = total;
+    const pct = Math.round(done / total * 100);
+    totalTopics += total;
+    doneTopics += done;
+
+    const el = document.createElement('div');
+    el.className = `domain-progress-mini${pct === 100 ? ' done' : ''}`;
+    el.innerHTML = `
+      <div class="dpm-top">
+        <div class="dpm-name">D${domain.id}: ${domain.name.split(' ')[0]}</div>
+        <div class="dpm-pct" style="color:${domain.color}">${pct}%</div>
+      </div>
+      <div class="dpm-bar"><div class="dpm-fill" style="width:${pct}%;background:${domain.color};"></div></div>`;
+    container.appendChild(el);
+  });
+
+  const overallPct = Math.round(doneTopics / totalTopics * 100);
+  document.getElementById('overallBar').style.width = overallPct + '%';
+  document.getElementById('overallPct').textContent = overallPct + '%';
+}
+
+// =========================================
+// RENDER SCHEDULE
+// =========================================
+function renderSchedule() {
+  const container = document.getElementById('phaseList');
+  container.innerHTML = '';
+
+  PHASES.forEach((phase, pi) => {
+    const el = document.createElement('div');
+    el.className = `phase-card${pi === 0 ? ' open' : ''}`;
+    el.innerHTML = `
+      <div class="phase-header" onclick="togglePhase(this)">
+        <div class="phase-badge" style="background:${phase.color}22;color:${phase.color};">${phase.badge}</div>
+        <div class="phase-title">${phase.title}</div>
+        <div class="phase-dates">${phase.dates}</div>
+        <div class="phase-chevron">▼</div>
+      </div>
+      <div class="phase-body">
+        ${phase.weeks.map(w => `
+          <div class="week-row">
+            <div class="week-num">${w.num}</div>
+            <div class="week-content">
+              <div class="week-topic">${w.topic}</div>
+              <div class="week-detail">${w.detail}</div>
+            </div>
+          </div>`).join('')}
+      </div>`;
+    container.appendChild(el);
+  });
+}
+
+function togglePhase(header) {
+  header.closest('.phase-card').classList.toggle('open');
+}
+
+// =========================================
+// STATS
+// =========================================
+function updateStats() {
+  const sessions = Object.values(state.completedSessions).filter(Boolean).length;
+  let topics = 0;
+  DOMAINS.forEach(d => {
+    if (d.status === 'covered') { topics += d.topics.length; return; }
+    d.topics.forEach((_, ti) => {
+      if (state.completedTopics[`${d.id}_${ti}`]) topics++;
+    });
+  });
+
+  const readiness = Math.min(100, Math.round((topics / 42) * 100));
+
+  const se = document.getElementById('statSessions');
+  const te = document.getElementById('statTopics');
+  const re = document.getElementById('statReadiness');
+  if (se) se.textContent = sessions;
+  if (te) te.textContent = topics;
+  if (re) re.textContent = readiness + '%';
+}
+
+// =========================================
+// NAV
+// =========================================
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(`page-${page}`).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(`'${page}'`)) n.classList.add('active');
+  });
+  if (page === 'progress') { renderProgress(); updateStats(); }
+  if (page === 'schedule') renderSchedule();
+}
+
+// =========================================
+// NOTIFICATIONS
+// =========================================
+function toggleNotif() {
+  document.getElementById('notifPanel').classList.toggle('open');
+}
+
+function enableNotifications() {
+  if (!('Notification' in window)) { alert('Notifications not supported in this browser.'); return; }
+  Notification.requestPermission().then(p => {
+    if (p === 'granted') {
+      new Notification('CCNA Tracker 🎓', { body: 'Study reminders enabled! You\'ll be notified on your study days.' });
+      showToast('Notifications enabled! 🔔');
+    }
+  });
+}
+
+function scheduleReminders() {
+  // Show a reminder if it's a study day and first visit today
+  const now = getToday();
+  const dow = now.getDay();
+  const today = fmtDate(now);
+  if (STUDY_SCHEDULE[dow] && state.lastVisit !== today) {
+    state.lastVisit = today;
+    save();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      const wk = weekNum(now);
+      const topic = getWeekTopics(wk).main;
+      setTimeout(() => {
+        new Notification('CCNA Study Time 📚', {
+          body: `Today's topic: ${topic}. Open your tracker to check your blocks!`,
+        });
+      }, 2000);
+    }
+  }
+}
+
+// =========================================
+// TOAST
+// =========================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// =========================================
+// INIT
+// =========================================
+function init() {
+  try {
+    document.getElementById('daysLeft').textContent = daysUntilExam();
+    renderToday();
+    renderSidebar();
+    updateStats();
+    scheduleReminders();
+  } catch(err) {
+    console.error('Init error:', err);
+    document.getElementById('todayTitle').textContent = 'App error — open DevTools (F12) for details';
+    document.getElementById('todaySub').textContent = String(err);
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const panel = document.getElementById('notifPanel');
+  const btn = document.querySelector('.notif-btn');
+  if (panel.classList.contains('open') && !panel.contains(e.target) && !btn.contains(e.target)) {
+    panel.classList.remove('open');
+  }
+});
+
+init();
+</script>
+</body>
+</html>
